@@ -1,0 +1,1 @@
+This branch is the source of the live site as published on 8 December 2026; the lock file (package-lock.json) was left out because the old one pinned a blocked package; a fresh lock file must be made before the next ordinary publish; main is older and must not be published as it is.

@@ -14,8 +14,8 @@ export function CtaBand() {
               Ready to move your next load?
             </h2>
             <p className="mt-3 text-fg-on-ink-muted">
-              Share your lane and freight details. Dispatch responds the same
-              business day — or call for live capacity.
+              Share your lane and freight details by email, or call dispatch directly to discuss
+              current capacity.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button asChild size="lg">

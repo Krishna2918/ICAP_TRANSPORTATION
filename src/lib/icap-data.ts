@@ -4,10 +4,10 @@ export const company = {
   tagline: "Freight that moves with precision",
   description:
     "ICAP Transport Inc. is a full-service trucking and logistics partner — asset-based truckload, specialty equipment, cross-border, and warehousing across Canada, the U.S., and Mexico.",
-  phone: "1-800-422-7847",
-  phoneHref: "tel:+18004227847",
-  email: "dispatch@icaptransport.com",
-  emailHref: "mailto:dispatch@icaptransport.com",
+  phone: "905-464-4227",
+  phoneHref: "tel:+19054644227",
+  email: "info@icaptransport.com",
+  emailHref: "mailto:info@icaptransport.com",
   hours: "Mon–Fri 6:00–20:00 ET · Dispatch 24/7",
   address: {
     line1: "Mississauga, ON",
@@ -58,15 +58,14 @@ export const services = [
   {
     id: "dry-van",
     title: "Dry Van",
-    short:
-      "Enclosed 53' capacity for freight that needs weather protection and dock-high loading.",
+    short: "Enclosed 53' capacity for freight that needs weather protection and dock-high loading.",
     description:
-      "For goods that need protection from moisture and weather. Furniture, automotive parts, packaged food, and general freight — with GPS tracking for accurate location and delivery status.",
+      "For goods that need protection from moisture and weather. Furniture, automotive parts, packaged food, and general freight — with location and delivery status updates.",
     features: [
       "Weather-protected enclosed trailers",
       "GPS location updates",
       "Cost-effective standard FTL",
-      "Live delivery status",
+      "Delivery status updates",
     ],
     icon: "box" as const,
   },
@@ -103,8 +102,7 @@ export const services = [
   {
     id: "cross-border",
     title: "Cross-Border",
-    short:
-      "Canada–U.S.–Mexico lanes with customs coordination, e-logs, and live location updates.",
+    short: "Canada–U.S.–Mexico lanes with customs coordination, e-logs, and location updates.",
     description:
       "Experienced Canada–U.S.–Mexico transportation. We work with customs and border services so the crossing is as smooth as the rest of the trip, with e-logs and continuous monitoring.",
     features: [
@@ -133,8 +131,7 @@ export const services = [
   {
     id: "refrigerated",
     title: "Refrigerated Transportation",
-    short:
-      "Temperature-controlled trailers for perishable and conditioned goods.",
+    short: "Temperature-controlled trailers for perishable and conditioned goods.",
     description:
       "Temperature-controlled trailers with maintained cooling systems for perishable and conditioned goods. Product integrity is the priority from pickup through delivery.",
     features: [
@@ -148,8 +145,7 @@ export const services = [
   {
     id: "heated",
     title: "Heated Services",
-    short:
-      "Climate-controlled trailers that protect temperature-sensitive freight from freezing.",
+    short: "Climate-controlled trailers that protect temperature-sensitive freight from freezing.",
     description:
       "Climate-controlled trailers that protect temperature-sensitive freight from freezing — paints, chemicals, food, and other products that cannot ride cold.",
     features: [
@@ -163,8 +159,7 @@ export const services = [
   {
     id: "flatbed",
     title: "Flatbed",
-    short:
-      "Open-deck capacity for machinery, steel, lumber, and construction materials.",
+    short: "Open-deck capacity for machinery, steel, lumber, and construction materials.",
     description:
       "Open-deck capacity for freight that will not fit a dry van — machinery, steel, lumber, construction materials. Trained teams, proper securement, and cost-effective planning for each unique load.",
     features: [
@@ -178,8 +173,7 @@ export const services = [
   {
     id: "step-deck",
     title: "Step Deck",
-    short:
-      "Lower-deck height for taller freight that exceeds standard flatbed clearances.",
+    short: "Lower-deck height for taller freight that exceeds standard flatbed clearances.",
     description:
       "Lower-deck height for taller freight that exceeds standard flatbed clearances while staying within legal height limits on major corridors.",
     features: [
@@ -193,8 +187,7 @@ export const services = [
   {
     id: "open-board",
     title: "Open Board FTL",
-    short:
-      "Flexible full-truckload capacity for volume moves, unbalanced lanes, and overflow.",
+    short: "Flexible full-truckload capacity for volume moves, unbalanced lanes, and overflow.",
     description:
       "Flexible full-truckload capacity for volume moves, unbalanced lanes, and overflow when your core program needs extra trucks without a long-term dedicated contract.",
     features: [
@@ -223,8 +216,7 @@ export const services = [
   {
     id: "cross-docking",
     title: "Cross-Docking",
-    short:
-      "Transfer freight from inbound to outbound with minimal dwell — for any shipment size.",
+    short: "Transfer freight from inbound to outbound with minimal dwell — for any shipment size.",
     description:
       "Transfer freight from inbound to outbound with minimal dwell — for any shipment size. Faster turns, less handling, and tighter connection to linehaul and final-mile moves.",
     features: [
@@ -237,11 +229,11 @@ export const services = [
   },
 ] as const;
 
-export const stats = [
-  { value: "98.7%", label: "On-time delivery" },
-  { value: "12k+", label: "Shipments / month" },
-  { value: "48", label: "States & provinces" },
-  { value: "24/7", label: "Dispatch coverage" },
+export const capabilityHighlights = [
+  { value: "Truckload", label: "Core transportation" },
+  { value: "Dedicated", label: "Managed programs" },
+  { value: "Cross-border", label: "Canada · U.S. · Mexico" },
+  { value: "Warehousing", label: "Logistics support" },
 ] as const;
 
 export const corridors = [
@@ -294,7 +286,7 @@ export const processSteps = [
   {
     step: "01",
     title: "Share your lane",
-    body: "Origin, destination, freight profile, and timing. Same-business-day response on most lanes.",
+    body: "Send origin, destination, freight profile, and timing by phone or email so the team can review the lane.",
   },
   {
     step: "02",
@@ -304,7 +296,7 @@ export const processSteps = [
   {
     step: "03",
     title: "Move with updates",
-    body: "Live ETAs, exception alerts, and one point of contact through transit.",
+    body: "Status and exception updates with one point of contact through transit.",
   },
   {
     step: "04",
@@ -312,118 +304,6 @@ export const processSteps = [
     body: "POD, invoice, and performance notes so your ops and books stay clean.",
   },
 ] as const;
-
-export type TrackingStatus =
-  | "booked"
-  | "picked_up"
-  | "in_transit"
-  | "out_for_delivery"
-  | "delivered";
-
-export type DemoShipment = {
-  id: string;
-  status: TrackingStatus;
-  origin: string;
-  destination: string;
-  service: string;
-  eta: string;
-  lastUpdate: string;
-  events: { time: string; label: string; detail: string }[];
-};
-
-export const demoShipments: Record<string, DemoShipment> = {
-  ICAP10482: {
-    id: "ICAP10482",
-    status: "in_transit",
-    origin: "Mississauga, ON",
-    destination: "Columbus, OH",
-    service: "Full Truckload · Dry Van",
-    eta: "Aug 7, 2026 · 14:00 ET",
-    lastUpdate: "Near Buffalo, NY · on schedule",
-    events: [
-      {
-        time: "Aug 5 · 08:12",
-        label: "Picked up",
-        detail: "Loaded at shipper dock, 22 pallets sealed",
-      },
-      {
-        time: "Aug 5 · 11:40",
-        label: "Border cleared",
-        detail: "Queenston–Lewiston, customs released",
-      },
-      {
-        time: "Aug 6 · 09:05",
-        label: "In transit",
-        detail: "Westbound I-90 near Buffalo, NY",
-      },
-      {
-        time: "Aug 7 · 14:00",
-        label: "Scheduled delivery",
-        detail: "Appointment window 13:00–15:00 ET",
-      },
-    ],
-  },
-  ICAP10991: {
-    id: "ICAP10991",
-    status: "out_for_delivery",
-    origin: "Chicago, IL",
-    destination: "Toronto, ON",
-    service: "Expedited · Line Haul",
-    eta: "Aug 6, 2026 · 16:30 ET",
-    lastUpdate: "Out for delivery · GTA hub",
-    events: [
-      {
-        time: "Aug 4 · 16:20",
-        label: "Picked up",
-        detail: "Origin terminal Chicago South",
-      },
-      {
-        time: "Aug 5 · 22:10",
-        label: "Linehaul complete",
-        detail: "Arrived GTA cross-dock",
-      },
-      {
-        time: "Aug 6 · 07:45",
-        label: "Out for delivery",
-        detail: "Route 14 · appointment confirmed",
-      },
-    ],
-  },
-  ICAP10012: {
-    id: "ICAP10012",
-    status: "delivered",
-    origin: "Montreal, QC",
-    destination: "Boston, MA",
-    service: "Refrigerated · FTL",
-    eta: "Delivered Aug 3, 2026",
-    lastUpdate: "Delivered with clean POD",
-    events: [
-      {
-        time: "Aug 2 · 05:00",
-        label: "Picked up",
-        detail: "Temp set 2°C · seal #A8821",
-      },
-      {
-        time: "Aug 2 · 19:30",
-        label: "In transit",
-        detail: "I-89 corridor · temp stable",
-      },
-      {
-        time: "Aug 3 · 11:18",
-        label: "Delivered",
-        detail: "Signed by R. Patel · no exceptions",
-      },
-    ],
-  },
-};
-
-export const statusLabels: Record<TrackingStatus, string> = {
-  booked: "Booked",
-  picked_up: "Picked up",
-  in_transit: "In transit",
-  out_for_delivery: "Out for delivery",
-  delivered: "Delivered",
-};
 
 export const industries = [
   "Automotive parts",

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { company, stats } from "@/lib/icap-data";
+import { capabilityHighlights, company } from "@/lib/icap-data";
 import { asset } from "@/lib/assets";
 import { Button } from "@/components/ui/button";
 
@@ -32,12 +32,7 @@ export function HomeHero() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="min-h-12 bg-white"
-              >
+              <Button asChild size="lg" variant="outline" className="min-h-12 bg-white">
                 <Link to="/tracking">Track a shipment</Link>
               </Button>
             </div>
@@ -58,16 +53,16 @@ export function HomeHero() {
         </div>
 
         <dl className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-          {stats.map((stat) => (
+          {capabilityHighlights.map((capability) => (
             <div
-              key={stat.label}
+              key={capability.value}
               className="rounded-[var(--radius-lg)] border border-border bg-white px-4 py-4 shadow-[var(--shadow-sm)]"
             >
-              <dd className="font-display text-2xl font-semibold tracking-tight tabular-nums text-primary sm:text-[1.75rem]">
-                {stat.value}
+              <dd className="font-display text-xl font-semibold tracking-tight text-primary sm:text-2xl">
+                {capability.value}
               </dd>
               <dt className="mt-1 text-xs font-medium uppercase tracking-[0.1em] text-fg-subtle">
-                {stat.label}
+                {capability.label}
               </dt>
             </div>
           ))}

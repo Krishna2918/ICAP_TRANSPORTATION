@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CheckCircle2, Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import { company } from "@/lib/icap-data";
 import { SiteShell } from "@/components/layout/site-shell";
 import { PageHero } from "@/components/sections/page-hero";
@@ -24,7 +24,6 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
-  const [sent, setSent] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -44,7 +43,12 @@ function ContactPage() {
     if (!message.trim()) next.message = "Message is required";
     setErrors(next);
     if (Object.keys(next).length) return;
-    setSent(true);
+
+    const subject = `Website enquiry from ${name}`;
+    const body = [`Name: ${name}`, `Email: ${email}`, "", message].join("\n");
+    window.location.assign(
+      `${company.emailHref}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    );
   }
 
   return (
@@ -52,7 +56,7 @@ function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Talk to dispatch or sales"
-        description="For active loads, call dispatch anytime. For new business, send a note and a specialist will respond the same day."
+        description="Use the direct phone or email links below. The website can also prepare an email draft for you to review and send."
       />
 
       <section className="section-pad !pt-10">
@@ -75,85 +79,52 @@ function ContactPage() {
               label="Headquarters"
               value={`${company.address.line1} · ${company.address.line2}`}
             />
-            <ContactCard
-              icon={<Clock className="h-4 w-4" />}
-              label="Hours"
-              value={company.hours}
-            />
+            <ContactCard icon={<Clock className="h-4 w-4" />} label="Hours" value={company.hours} />
           </div>
 
           <div className="rounded-[var(--radius-xl)] border border-border bg-bg-elevated p-5 shadow-[var(--shadow-sm)] sm:p-8">
-            {sent ? (
-              <div className="py-8 text-center">
-                <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-accent-soft text-success">
-                  <CheckCircle2 className="h-7 w-7" />
-                </div>
-                <h2 className="mt-4 font-display text-xl font-semibold text-fg">
-                  Message sent
-                </h2>
-                <p className="mx-auto mt-2 max-w-sm text-sm text-fg-muted">
-                  Thanks, {name.split(" ")[0]}. We will reply to {email} shortly.
-                </p>
-                <Button
-                  className="mt-6"
-                  variant="outline"
-                  onClick={() => {
-                    setSent(false);
-                    setName("");
-                    setEmail("");
-                    setMessage("");
-                  }}
-                >
-                  Send another message
-                </Button>
+            <form onSubmit={onSubmit} className="space-y-5" noValidate>
+              <h2 className="font-display text-lg font-semibold text-fg">Prepare an email</h2>
+              <div className="space-y-2">
+                <Label htmlFor="c-name">Name</Label>
+                <Input
+                  id="c-name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  autoComplete="name"
+                />
+                {errors.name && <p className="text-xs text-danger">{errors.name}</p>}
               </div>
-            ) : (
-              <form onSubmit={onSubmit} className="space-y-5" noValidate>
-                <h2 className="font-display text-lg font-semibold text-fg">
-                  Send a message
-                </h2>
-                <div className="space-y-2">
-                  <Label htmlFor="c-name">Name</Label>
-                  <Input
-                    id="c-name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    autoComplete="name"
-                  />
-                  {errors.name && (
-                    <p className="text-xs text-danger">{errors.name}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="c-email">Email</Label>
-                  <Input
-                    id="c-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    autoComplete="email"
-                  />
-                  {errors.email && (
-                    <p className="text-xs text-danger">{errors.email}</p>
-                  )}
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="c-message">Message</Label>
-                  <Textarea
-                    id="c-message"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="How can we help?"
-                  />
-                  {errors.message && (
-                    <p className="text-xs text-danger">{errors.message}</p>
-                  )}
-                </div>
-                <Button type="submit" size="lg">
-                  Send message
-                </Button>
-              </form>
-            )}
+              <div className="space-y-2">
+                <Label htmlFor="c-email">Email</Label>
+                <Input
+                  id="c-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  autoComplete="email"
+                />
+                {errors.email && <p className="text-xs text-danger">{errors.email}</p>}
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="c-message">Message</Label>
+                <Textarea
+                  id="c-message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="How can we help?"
+                />
+                {errors.message && <p className="text-xs text-danger">{errors.message}</p>}
+              </div>
+              <p className="text-xs text-fg-subtle">
+                Nothing is submitted by this website. You will review and send the message from your
+                email app.
+              </p>
+              <Button type="submit" size="lg">
+                <Mail className="h-4 w-4" />
+                Open email draft
+              </Button>
+            </form>
           </div>
         </div>
       </section>
@@ -178,9 +149,7 @@ function ContactCard({
         {icon}
       </span>
       <div className="min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-subtle">
-          {label}
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-fg-subtle">{label}</p>
         <p className="mt-1 text-sm font-medium text-fg break-words">{value}</p>
       </div>
     </>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { industries, principles, stats } from "@/lib/icap-data";
+import { capabilityHighlights, industries, principles } from "@/lib/icap-data";
 import { SiteShell } from "@/components/layout/site-shell";
 import { PageHero } from "@/components/sections/page-hero";
 import { CtaBand } from "@/components/sections/cta-band";
@@ -46,35 +46,32 @@ function AboutPage() {
             </h2>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-fg-muted md:text-base">
               <p>
-                We close the gap between capacity and communication. Every load
-                has a named owner inside ICAP — from quote through proof of
-                delivery.
+                We close the gap between capacity and communication. Every load has a named owner
+                inside ICAP — from quote through proof of delivery.
               </p>
               <p>
-                Our model combines owned equipment on core corridors with vetted
-                capacity for overflow and specialized gear. Timeliness, safety,
-                and customer service are the operating standard, not marketing
-                lines.
+                Our model combines owned equipment on core corridors with vetted capacity for
+                overflow and specialized gear. Timeliness, safety, and customer service are the
+                operating standard, not marketing lines.
               </p>
               <p>
-                Headquartered in the Greater Toronto Area, we move freight
-                across Canada, the United States, and Mexico with a focus on
-                industrial, retail, automotive, and temperature-controlled
-                lanes.
+                Headquartered in the Greater Toronto Area, we move freight across Canada, the United
+                States, and Mexico with a focus on industrial, retail, automotive, and
+                temperature-controlled lanes.
               </p>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            {stats.map((stat) => (
+            {capabilityHighlights.map((capability) => (
               <div
-                key={stat.label}
+                key={capability.value}
                 className="rounded-[var(--radius-xl)] border border-border bg-bg-elevated p-5 shadow-[var(--shadow-sm)]"
               >
-                <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-primary md:text-3xl">
-                  {stat.value}
+                <p className="font-display text-xl font-semibold tracking-tight text-primary md:text-2xl">
+                  {capability.value}
                 </p>
-                <p className="mt-1 text-sm text-fg-muted">{stat.label}</p>
+                <p className="mt-1 text-sm text-fg-muted">{capability.label}</p>
               </div>
             ))}
           </div>
@@ -93,12 +90,8 @@ function AboutPage() {
                   key={p.title}
                   className="rounded-[var(--radius-lg)] border border-border bg-bg-elevated p-5"
                 >
-                  <h3 className="font-display text-base font-semibold text-fg">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-                    {p.body}
-                  </p>
+                  <h3 className="font-display text-base font-semibold text-fg">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-fg-muted">{p.body}</p>
                 </li>
               ))}
             </ul>
