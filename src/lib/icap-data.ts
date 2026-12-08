@@ -4,10 +4,10 @@ export const company = {
   tagline: "Freight that moves with precision",
   description:
     "ICAP Transport Inc. is a full-service trucking and logistics partner — asset-based truckload, specialty equipment, cross-border, and warehousing across Canada, the U.S., and Mexico.",
-  phone: "1-800-422-7847",
-  phoneHref: "tel:+18004227847",
-  email: "dispatch@icaptransport.com",
-  emailHref: "mailto:dispatch@icaptransport.com",
+  phone: "905-464-4227",
+  phoneHref: "tel:+19054644227",
+  email: "info@icaptransport.com",
+  emailHref: "mailto:info@icaptransport.com",
   hours: "Mon–Fri 6:00–20:00 ET · Dispatch 24/7",
   address: {
     line1: "Mississauga, ON",
